@@ -25,17 +25,10 @@ jobs:
       - name: Install Android SDK packages
         run: |
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)
-
-          if [ -z "$SDKMANAGER" ]; then
-            echo "sdkmanager was not found"
-            find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -type f
-            exit 1
-          fi
-
           echo "Using: $SDKMANAGER"
-
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
-            "platforms;android-37" \
+            "platforms;android-36" \
             "build-tools;36.0.0"
 
       - name: Set up Gradle
