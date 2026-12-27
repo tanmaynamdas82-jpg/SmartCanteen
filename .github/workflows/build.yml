@@ -1,3 +1,4 @@
+
 name: Build SmartCanteen APK
 
 on:
@@ -36,6 +37,17 @@ jobs:
         with:
           gradle-version: '9.6.0'
 
+      - name: Verify Firebase Google Sign-In
+        run: |
+          gradle processDebugGoogleServices
+          echo "Checking generated Google Web Client ID..."
+          if [ -f app/build/generated/res/google-services/debug/values/values.xml ]; then
+            grep -n "default_web_client_id" app/build/generated/res/google-services/debug/values/values.xml
+          else
+            echo "Firebase generated resources not found"
+            exit 1
+          fi
+
       - name: Build debug APK
         run: gradle assembleDebug
 
@@ -44,3 +56,4 @@ jobs:
         with:
           name: SmartCanteen-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+

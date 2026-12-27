@@ -12,7 +12,20 @@
           "package_name": "com.example.smartcanteen"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "50731547756-f0rg2623759hrvt9i6sotc1h0ovv9qnv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.smartcanteen",
+            "certificate_hash": "1c350f6b085150649bb4f01d43d7bbd02b08b131"
+          }
+        },
+        {
+          "client_id": "50731547756-2ulj68q1ru559bhc273v8i98bd6cb7ne.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBVRuvVci-IXDP5yns6-HomkkyBQWhYfHM"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "50731547756-2ulj68q1ru559bhc273v8i98bd6cb7ne.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
