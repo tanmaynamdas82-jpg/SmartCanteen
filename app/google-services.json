@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "50731547756",
+    "project_id": "smartcanteen-6a218",
+    "storage_bucket": "smartcanteen-6a218.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:50731547756:android:28c41b92af555d862f6c49",
+        "android_client_info": {
+          "package_name": "com.example.smartcanteen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVRuvVci-IXDP5yns6-HomkkyBQWhYfHM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
