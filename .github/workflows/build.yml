@@ -26,7 +26,6 @@ jobs:
       - name: Install Android SDK packages
         run: |
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)
-          echo "Using: $SDKMANAGER"
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
             "platforms;android-36" \
@@ -39,12 +38,25 @@ jobs:
 
       - name: Verify Firebase Google Sign-In
         run: |
-          gradle processDebugGoogleServices
-          echo "Checking generated Google Web Client ID..."
-          if [ -f app/build/generated/res/google-services/debug/values/values.xml ]; then
-            grep -n "default_web_client_id" app/build/generated/res/google-services/debug/values/values.xml
+          gradle :app:processDebugGoogleServices
+
+          echo "Searching for generated Firebase resources..."
+          FILE=$(find app/build/generated -type f -name values.xml | head -n 1)
+
+          if [ -z "$FILE" ]; then
+            echo "Firebase values.xml not found"
+            find app/build/generated -type f
+            exit 1
+          fi
+
+          echo "Found: $FILE"
+
+          if grep -q "default_web_client_id" "$FILE"; then
+            echo "SUCCESS: Google Web Client ID generated"
+            grep -n "default_web_client_id" "$FILE"
           else
-            echo "Firebase generated resources not found"
+            echo "ERROR: default_web_client_id missing"
+            cat "$FILE"
             exit 1
           fi
 
