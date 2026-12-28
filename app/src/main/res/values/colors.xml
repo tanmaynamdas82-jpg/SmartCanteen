@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="forest_green">#244B37</color>
+    <color name="dark_green">#173526</color>
+    <color name="sage_green">#DCE8D9</color>
+    <color name="cream">#F6F3E9</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_dark">#26352C</color>
+    <color name="text_gray">#7B847D</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="accent_orange">#E5A04B</color>
+    <color name="light_border">#E8E8DF</color>
+
+</resources>
